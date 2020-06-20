@@ -1,0 +1,15 @@
+.container {
+    width: 100%;
+}
+
+.product {
+    margin-bottom: 20px;
+}
+
+.informations {
+    height: 250rpx;
+}
+
+.price {
+    font-weight: bold;
+}

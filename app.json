@@ -1,0 +1,41 @@
+{
+    "pages": [
+        "pages/index/index",
+        "pages/logs/logs",
+        "pages/products/products",
+        "pages/products/product",
+        "pages/account/account",
+        "pages/cart/cart",
+        "pages/categories/categories",
+        "pages/account/orders",
+        "pages/account/order",
+        "pages/account/cgv",
+        "pages/account/termsSells",
+        "pages/account/policy"
+    ],
+    "window": {
+        "backgroundTextStyle": "light",
+        "navigationBarBackgroundColor": "#fff",
+        "navigationBarTitleText": "醉八仙Les Pinards",
+        "navigationBarTextStyle": "black"
+    },
+    "style": "v2",
+    "sitemapLocation": "sitemap.json",
+    "usingComponents": {
+        "footer": "/componants/footer/footer",
+        "wux-divider": "/dist/divider/index",
+        "wux-icon": "/dist/icon/index",
+        "wux-row": "/dist/row/index",
+        "wux-col": "/dist/col/index",
+        "wux-input-number": "/dist/input-number/index",
+        "wux-white-space": "/dist/white-space/index",
+        "wux-image": "/dist/image/index",
+        "wux-badge": "/dist/badge/index",
+        "wux-grids": "/dist/grids/index",
+        "wux-grid": "/dist/grid/index",
+        "wux-tabs": "/dist/tabs/index",
+        "wux-tab": "/dist/tab/index",
+        "wux-cell-group": "/dist/cell-group/index",
+        "wux-cell": "/dist/cell/index"
+    }
+}

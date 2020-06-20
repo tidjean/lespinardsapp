@@ -1,0 +1,30 @@
+<!--componants/footer/footer.wxml-->
+<view class="footer">
+    <!-- <wux-divider show-text="{{ false }}" /> -->
+    <wux-tabbar defaultCurrent="{{tab}}" bind:change="change" wux-class="textMenu" >
+        <wux-tabbar-item wux-class="textMenu" key="home" title="主页">
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-off"   src="../../pictures/icones/home_hover.png" />
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-on"  src="../../pictures/icones/home.png" />
+        </wux-tabbar-item>
+        <wux-tabbar-item wux-class="textMenu" key="product" title="产品展示">
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-off"   src="../../pictures/icones/classify_hover.png" />
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-on"  src="../../pictures/icones/classify.png" />
+        </wux-tabbar-item>
+        <wux-tabbar-item wux-class="textMenu" key="cart" title="订单">
+            <wux-badge count="{{nbCart}}" slot="icon-off">
+                <wux-image width="9vw"  height="9vw"  wux-class="image"  src="../../pictures/icones/cart_hover.png" />
+            </wux-badge> 
+            <wux-badge count="{{nbCart}}" slot="icon-on">
+                <wux-image width="9vw"  height="9vw" wux-class="image" src="../../pictures/icones/cart.png" />
+            </wux-badge>
+        </wux-tabbar-item>
+        <wux-tabbar-item wux-class="textMenu" key="account" title="帐户">
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-off"   src="../../pictures/icones/me_hover.png" />
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-on"  src="../../pictures/icones/me.png" />
+        </wux-tabbar-item>
+        <!-- <wux-tabbar-item key="partner" title="p帐户">
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-off"   src="../../pictures/icones/partner_hover.png" />
+            <wux-image width="9vw"  height="9vw" wux-class="image" slot="icon-on"  src="../../pictures/icones/partner.png" />
+        </wux-tabbar-item> -->
+    </wux-tabbar>
+</view>

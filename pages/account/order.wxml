@@ -1,0 +1,90 @@
+<view class="titleCont">
+    <view class="orangeTitle"></view>
+    <view class="titleOrangeText">信息</view>
+</view>
+<view class="container">
+
+    <view class="reference">参考: {{order.reference}}</view>
+    <view class="status">状态: {{order.statusLang}}</view>
+    <view wx:if="{{order.shipping_number != ''}}" class="delivery_number">运单编号: {{order.shipping_number}}</view>
+    <view class="date">日期: {{order.date_add}}</view>
+    <wux-white-space/>
+</view>
+
+<!-- ADDRESS -->
+<view class="titleCont">
+    <view class="orangeTitle"></view>
+    <view class="titleOrangeText">地址</view>
+</view>
+<view class="container">
+    <view>{{address.lastname}}</view>
+    <view>{{address.address1}}</view>
+    <view>{{address.postcode}}</view>
+    <view>{{address.city}}</view>
+</view>
+<wux-white-space/>
+
+<!-- PRODUCTS -->
+<view class="titleCont">
+    <view class="orangeTitle"></view>
+    <view class="titleOrangeText">产品</view>
+</view>
+<view class="container">
+    <view wx:for="{{order.associations.order_rows}}" wx:for-item="item" wx:key="{{item.id}}" class="product">
+        <wux-row>
+            <wux-col span="4" bindtap="goProduct" data-id="{{item.id}}">
+                <wux-image wx:if="{{item.id_default_image}}" width="250rpx" height="250rpx" src="https://www.lespinards.com/api/images/products/{{item.id}}/{{item.id_default_image}}/home_default&ws_key=QCULH1XDMM6DZYGKPH9TW5N6KUWWHZR6">
+                    <image src="../../pictures/loading.gif" slot="loading" />
+                </wux-image>
+            </wux-col>
+            <wux-col span="8" data-id="{{item.id}}" wux-class="infosCont">
+                <view class="name" bindtap="goProduct" data-id="{{item.id}}">
+                    {{item.name}} *{{item.product_quantity}}
+                </view>
+                <view class="price">
+                    <text class="priceLabel">价格 </text>
+                    <text class="priceValue">¥{{item.price}}</text>
+                </view>
+            </wux-col>
+        </wux-row>
+    </view>
+    <wux-white-space/>
+</view>
+
+<!-- BILLING -->
+<view class="titleCont">
+    <view class="orangeTitle"></view>
+    <view class="titleOrangeText">成本</view>
+</view>
+<view class="container">
+    <wux-row>
+        <wux-col span="6" wux-class="subtotalLabel">
+            实际商品总额
+        </wux-col>
+        <wux-col span="6" wux-class="wux-text--right subtotalValue">
+            ¥{{order.total_products}}
+        </wux-col>
+    </wux-row>
+    <wux-row>
+        <wux-col span="6" wux-class="subtotalLabel">
+            实际支付运费
+        </wux-col>
+        <wux-col span="6" wux-class="wux-text--right subtotalValue">
+            <text wx:if="{{shipping == 'loading'}}">处理中</text>
+            <text wx:else>¥{{order.total_shipping}}</text>
+        </wux-col>
+    </wux-row>
+    <wux-row>
+        <wux-col span="6" wux-class="TotalLabel">
+            总价
+        </wux-col>
+        <wux-col span="6" wux-class="wux-text--right totalValue">
+            ¥{{order.total_paid}}
+        </wux-col>
+    </wux-row>
+</view>
+<wux-white-space/>
+<wux-white-space/>
+<wux-white-space/>
+
+<footer tab="account" />

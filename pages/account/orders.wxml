@@ -1,0 +1,47 @@
+<view class="container">
+    <!-- tabs -->
+    <view>
+        <view class="order wux-text--center" bindtap="goOrders" data-status="2">
+            <image class='orderImage' src="../../pictures/icones/daifahuo.png" />
+            <view class="orderText">待发货</view>
+        </view>
+        <view class="order wux-text--center" bindtap="goOrders" data-status="4">
+            <image class='orderImage' src="../../pictures/icones/daishouhuo.png" />
+            <view class="orderText">待收货</view>
+        </view>
+        <view class="order wux-text--center" bindtap="goOrders" data-status="5">
+            <image class='orderImage' src="../../pictures/icones/tuikuan.png" />
+            <view class="orderText">退货退款</view>
+        </view>
+    </view>
+    <wux-white-space size="large" />
+
+    <!-- List -->
+    <view wx:for="{{orders[current_state]}}" wx:key="{{item.id}}"  bindtap="goOrder" data-id="{{item.id}}">
+        <wux-row>
+            <wux-col span="10">
+                <view class="reference">
+                    {{item.reference}}
+                </view>
+            </wux-col>
+            <wux-col span="2">
+                <view class="price">
+                    ¥{{item.total_paid}}
+                </view>
+            </wux-col>
+        </wux-row>
+        <wux-row>
+            <wux-col>
+                <view class="date">
+                    {{item.date_add}}
+                </view>
+            </wux-col>
+        </wux-row>
+
+        <!-- <button class="emptyButton" bindtap="addToCard">查看物流</button> -->
+        <!-- <button class="emptyButton" bindtap="addToCard">确认收货</button> -->
+        <wux-divider show-text="{{ false }}" />
+        <wux-white-space/>
+    </view>
+</view>
+<footer tab="account" />

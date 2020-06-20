@@ -1,0 +1,51 @@
+/**app.wxss**/
+@import '/dist/styles/index.wxss';
+
+.container {
+    height: 100%;
+    padding-bottom: 64px;
+    box-sizing: border-box;
+}
+
+.emptyButton {
+    border: 1px solid #b7aa0c;
+    border-radius: 21px;
+    height: 42px;
+    color: #b7aa0c;
+    max-width: 90%;
+}
+
+.fullButton {
+    background: #b7aa0c;
+    border-radius: 21px;
+    height: 42px;
+    color: white;
+    max-width: 90%;
+}
+
+.orangeTitle {
+    background: #e27143;
+    width: 3px;
+    height: 13px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.titleOrangeText {
+    font-family: AlibabaPuHuiTi-Bold;
+    font-size: 14px;
+    color: #000;
+    letter-spacing: 0.17px;
+    padding-left: 17px;
+    display: inline-block;
+}
+
+.p {
+    display: block;
+    min-height: 1em;
+}
+
+.imageBo {
+    max-width: calc(100% - 60rpx) !important;
+    height: auto !important;
+}

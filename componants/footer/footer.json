@@ -1,0 +1,8 @@
+{
+    "component": false,
+    "usingComponents": {
+        "wux-tabbar": "../../../dist/tabbar/index",
+        "wux-tabbar-item": "../../../dist/tabbar-item/index",
+        "wux-badge": "../../dist/badge/index"
+    }
+}

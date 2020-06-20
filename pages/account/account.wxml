@@ -1,0 +1,46 @@
+<view wx:if="{{action == 'register'}}">
+    <button open-type="getUserInfo" bindgetuserinfo="bindGetUserInfo">授权登录</button>
+</view>
+<view wx:else>
+    <view class="container">
+        <wux-row>
+            <wux-col span="3">
+                <image class="avatar" src="{{user.avatarUrl}}"></image>
+            </wux-col>
+            <wux-col span="8">
+                <view class="nickname">{{user.nickName}}</view>
+            </wux-col>
+            <wux-col span="1">
+                <image class="setting" src="../../pictures/icones/setting.png" width="27px" heigth="27px" />
+            </wux-col>
+        </wux-row>
+        <wux-white-space size="large" />
+    </view>
+    <wux-white-space size="large" />
+    <view class="titleCont">
+        <view class="orangeTitle"></view>
+        <view class="titleOrangeText">我的订单</view>
+    </view>
+    <view class="container">
+        <view>
+            <view class="order wux-text--center" bindtap="goOrders" data-status="2">
+                <image class='orderImage' src="../../pictures/icones/daifahuo.png" />
+                <view class="orderText">待发货</view>
+            </view>
+            <view class="order wux-text--center" bindtap="goOrders" data-status="4">
+                <image class='orderImage' src="../../pictures/icones/daishouhuo.png" />
+                <view class="orderText">待收货</view>
+            </view>
+            <view class="order wux-text--center" bindtap="goOrders" data-status="5">
+                <image class='orderImage' src="../../pictures/icones/tuikuan.png" />
+                <view class="orderText">退货退款</view>
+            </view>
+        </view>
+    </view>
+
+    <wux-cell-group >
+        <wux-cell title="醉八仙Les Pinards销售条款和客服中心" is-link  url="/pages/account/cgv" ></wux-cell>
+        <wux-cell title="隐私政策" is-link  url="/pages/account/termsSells" ></wux-cell>
+    </wux-cell-group>
+</view>
+<footer tab="account" />

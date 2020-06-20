@@ -1,0 +1,39 @@
+<!--index.wxml-->
+<view class="container">
+<!-- <view class="header1">
+<image class="logo" src="../../pictures/logo.png"/><text class="header">醉八仙Les Pinards</text>
+</view> -->
+    <wux-white-space size="default" />
+    <swiper indicator-dots="{{true}}" autoplay circular interval="3000" duration="1000" previous-margin="30px" next-margin="30px" class="gallery" indicator-active-color="#b7aa0c">
+        <swiper-item>
+            <image src="https://www.lespinards.com/home1.jpg" class="slide-image" mode="aspectFill"/>
+        </swiper-item>
+        <swiper-item>
+            <image src="https://www.lespinards.com/home2.jpg" class="slide-image" mode="aspectFill"/>
+        </swiper-item>
+        <swiper-item>
+            <image src="https://www.lespinards.com/home3.jpg" class="slide-image" mode="aspectFill"/>
+        </swiper-item>
+        <swiper-item>
+            <image src="https://www.lespinards.com/home4.jpg" class="slide-image" mode="aspectFill"/>
+        </swiper-item>
+    </swiper>
+    <wux-white-space size="large" />
+    <wux-white-space size="large" />
+    <wux-white-space size="large" />
+
+    <view class="titleCont">
+        <view class="orangeTitle"></view>
+        <view class="titleOrangeText">现货专区</view>
+    </view>
+    <view class="products">
+        <view wx:for="{{products}}" wx:for-item="product" class="product" bindtap="goProduct" wx:key="{{product.id}}" data-id="{{product.id}}">
+            <wux-image width="100%" src="{{api}}images/products/{{product.id}}/{{product.id_default_image}}/medium_default&ws_key=QCULH1XDMM6DZYGKPH9TW5N6KUWWHZR6" mode="aspectFit" wux-class="image">
+                <image src="../../pictures/loading.gif" slot="loading" />
+            </wux-image>
+            <view class="name">{{product.name}}</view>
+            <view class="price">¥{{product.price}}</view>
+        </view>
+    </view>
+</view>
+<footer tab="home" />

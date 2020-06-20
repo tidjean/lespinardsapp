@@ -1,0 +1,24 @@
+<!--pages/products/products.wxml-->
+<view class="container">
+    <view wx:if="{{products.length > 0}}">
+        <wux-row wx:for="{{products}}" wx:for-item="product" wux-class="product" bindtap="goProduct" wx:key="{{product.id}}" data-id="{{product.id}}" wx:if="{{product.available_for_order == 1}}">
+            <wux-col span="4">
+                <wux-image width="250rpx" height="250rpx"  mode="aspectFit" src="https://www.lespinards.com/api/images/products/{{product.id}}/{{product.id_default_image}}/home_default&ws_key=QCULH1XDMM6DZYGKPH9TW5N6KUWWHZR6" >
+<image src="../../pictures/loading.gif" slot="loading" />
+                </wux-image>
+            </wux-col>
+            <wux-col span="8" wux-class="informations">
+                <view>
+                    {{product.name}}
+                </view>
+                <view class="price">
+                    ¥{{product.price}}
+                </view>
+            </wux-col>
+        </wux-row>
+    </view>
+    <view wx:else>
+        No products
+    </view>
+</view>
+<footer tab="product"/>

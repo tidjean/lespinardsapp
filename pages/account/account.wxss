@@ -1,0 +1,41 @@
+/* pages/account/account.wxss */
+
+.container {
+    padding: 10px;
+}
+
+.avatar {
+    width: 82px;
+    height: 82px;
+    border-radius: 82px;
+}
+
+.nickname {
+    font-family: AlibabaPuHuiTi-Medium;
+    font-size: 18px;
+    color: #000;
+    letter-spacing: 0.22px;
+}
+
+.setting {
+    width: 27px;
+    height: 27px;
+}
+
+.order {
+    width: 25%;
+    display: inline-block;
+}
+
+.orderImage {
+    width: 30px;
+    height: 30px;
+}
+
+.orderText {
+    font-family: PingFangSC-Regular;
+    font-size: 12px;
+    color: #404040;
+    letter-spacing: 0.14px;
+    text-align: center;
+}

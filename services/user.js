@@ -1,0 +1,180 @@
+var app = getApp();
+import {
+    $wuxNotification
+} from '../dist/index'
+
+
+function login(fnExec) {
+    var that = this
+    app.globalData.askUser = true
+    var session = '';
+    if (app.globalData.session == '') {
+        app.globalData.session = makeSession();
+    }
+    session = app.globalData.session
+
+    wx.login({
+        success: function(resL) {
+            var code = resL.code;
+            wx.getUserInfo({
+                success: function(usr) {
+                    var data = {
+                        code: code,
+                        alias: usr.userInfo.nickName,
+                        img: usr.userInfo.avatarUrl,
+                        is_admin: false
+                    };
+                    //get info from api
+                    app.api({
+                        url: 'wOpenId/getOpenId/' + code + '/' + usr.userInfo.nickName,
+                        success: function(res2) {
+                            var tmp = [];
+                            console.log(res2)
+                            if (res2.success === true) {
+                                tmp = Object.assign(res2.user, usr.userInfo);
+                                tmp.account = 'registered'
+                            } else {
+                                tmp = usr.userInfo;
+                                tmp.code = res2.code;
+                                tmp.uid = 1;
+                                tmp.wechatId = res2.code;
+                                tmp.account = 'noregistered';
+                                tmp.is_admin = false;
+                            }
+
+                            tmp.session = session;
+                            app.user = tmp;
+                            app.globalData.askUser = false
+                            if (typeof fnExec == 'function') {
+                                fnExec(app.user);
+                            }
+                        },
+                        fail: function(res2) {
+                            app.user = {
+                                account: 'noregistered',
+                                uid: 1,
+                                // wechatId: res2.code,
+                                session: session,
+                                nickName: usr.userInfo.nickName,
+                                is_admin: false
+                            };
+                            app.globalData.askUser = false
+                            fnExec(app.user);
+                        }
+                    })
+                },
+                fail: function(r) {
+
+                    app.user = {
+                        nickName: 'nouser',
+                        wechatId: 'undefined',
+                        account: 'noPermission1',
+                        session: session,
+                        uid: 1,
+                        is_admin: false
+                    };
+                    app.globalData.askUser = false
+                    if (typeof fnExec == 'function') {
+                        fnExec(app.user);
+                    }
+                }
+            });
+        },
+        fail: function(r) {
+            app.user = {
+                wechatId: 'undefined',
+                nickName: 'nouser',
+                account: 'noPermission',
+                session: session,
+                uid: 1,
+                is_admin: false
+            };
+            app.globalData.askUser = false
+            fnExec(app.user);
+        }
+    })
+}
+
+function makeSession(length = 16) {
+    var text = "";
+    var possible = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789";
+
+    for (var i = 0; i < length; i++)
+        text += possible.charAt(Math.floor(Math.random() * possible.length));
+
+    return text;
+}
+
+function getUser(fnExec = function() {}) {
+    var app = getApp();
+    var user = app.user;
+
+    if (user == null) {
+        if (app.globalData.askUser) {
+            setTimeout(function() {
+                getUser(fnExec)
+            }, 200)
+        } else {
+            login(fnExec);
+        }
+        return user;
+    } else {
+        fnExec(app.user);
+        return user;
+    }
+}
+
+function getHongbao(uid, openId) {}
+
+function createAccount() {
+    var that = this;
+    getUser(function(userData) {
+        var data = {
+            code: userData.code,
+            alias: userData.nickName,
+            img: userData.avatarUrl
+        }
+        app.loading()
+        app.callApi({
+            url: 'object=user&action=create',
+            method: 'POST',
+            data: data,
+            success: function(res) {
+                app.loading(false);
+                if (res.data.success == true) {
+                    wx.showToast({
+                        title: 'Success!',
+                        icon: 'success',
+                        duration: 2000,
+                        success: function() {
+                            app.user = null
+                            var page = getCurrentPages()[getCurrentPages().length - 1]
+                            var url = '/' + page.route + '?'
+                            for (var o in page.options) {
+                                url += o + '=' + page.options[o] + '&'
+                            }
+
+                            wx.redirectTo({
+                                url,
+                            })
+                        }
+                    });
+                } else {
+                    wx.showModal({
+                        title: "Error",
+                        content: res.data.message,
+                        confirmText: "Ok",
+                        showCancel: false
+                    });
+                }
+            },
+            fail: function() {
+                app.loading(false);
+            }
+        })
+    })
+}
+
+module.exports.getUser = getUser;
+module.exports.login = login;
+module.exports.createAccount = createAccount;

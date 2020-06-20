@@ -1,0 +1,60 @@
+/**index.wxss**/
+.header1 {
+    text-align: center;
+}
+
+.header {
+    line-height: 16px;
+    font-size: 16px;
+    padding-left: 15px;
+    position: relative;
+    top: -6px;
+    font-weight: bold;
+}
+
+.logo {
+    padding-left: 10px;
+    width: 19px;
+    height: 23px;
+}
+
+.gallery {
+    height: 200px;
+}
+
+.products {
+    padding: 0px 10px 20px 10px;
+}
+
+.product {
+    display: inline-block;
+    width: 50%;
+    vertical-align: top;
+}
+
+.product .image {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 10px;
+}
+
+.slide-image {
+    margin: 0px 5px;
+    border-radius: 9px;
+    width: calc(100% - 10px);
+    height: 100%;
+}
+
+.name {
+    font-family: AlibabaPuHuiTi-Bold;
+    font-size: 13px;
+    color: #404040;
+    letter-spacing: 0.16px;
+}
+
+.price {
+    font-family: Inter-Regular_Bold;
+    font-size: 14px;
+    color: #000;
+    letter-spacing: -0.5px;
+}

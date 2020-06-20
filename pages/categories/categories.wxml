@@ -1,0 +1,30 @@
+<!--pages/products/products.wxml-->
+<view class="container">
+    <wux-row>
+        <wux-col span="3">
+            <view>
+                <wux-tabs wux-class="categoriesMain" direction="vertical" bindchange="onTabsChange">
+                    <wux-tab wux-class="categories" wx:for="{{categories[2]}}" wx:key="{{category.id}}" wx:for-item="category" key="{{category.id}}" title="{{category.name}}"></wux-tab>
+                </wux-tabs>
+            </view>
+        </wux-col>
+        <wux-col span="9" wux-class="fixCol">
+            <!-- <view class="fixCol"> -->
+                <view wx:if="{{categories[category].length > 0 && category != 12}}">
+                    <wux-grids col="2" bordered="{{false}}">
+                        <wux-grid wx:for="{{categories[category]}}" wx:for-item="c" wux-class="product" thumb="https://www.lespinards.com/api/images/categories/{{c.id}}?ws_key=QCULH1XDMM6DZYGKPH9TW5N6KUWWHZR6" label="{{c.name}}" bind:click="goProduct" wx:key="{{c.id}}" data-id="{{c.id}}" />
+                    </wux-grids>
+                </view>
+                <view wx:elif="{{category == 12}}">
+                    <view wx:for="{{categories[category]}}" wx:for-item="c" bindtap="goProduct" wx:key="{{c.id}}" data-id="{{c.id}}" class="domaines">
+                        {{c.name}}
+                    </view>
+                </view>
+                <view wx:else>
+                    No products
+                </view>
+            <!-- </view> -->
+        </wux-col>
+    </wux-row>
+</view>
+<footer tab="product" />

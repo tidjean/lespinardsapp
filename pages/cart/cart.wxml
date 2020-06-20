@@ -1,0 +1,67 @@
+<view class="container">
+    <view wx:for="{{cart}}" wx:for-item="item" wx:key="{{item.id}}" class="product">
+        <view class="delete">
+            <wux-icon bindtap="removeItem" data-id="{{item.id}}" type="md-close" size="16" color="#666773" />
+        </view>
+        <wux-row>
+            <wux-col span="4" bindtap="goProduct"  data-id="{{item.id}}">
+                <image width="100" height="100" class="miniature" src="{{api}}images/products/{{item.id}}/{{item.id_default_image}}/home_default&ws_key=QCULH1XDMM6DZYGKPH9TW5N6KUWWHZR6">
+                    <!-- <image src="../../pictures/loading.gif" slot="loading" /> -->
+                </image>
+            </wux-col>
+            <wux-col span="8" data-id="{{item.id}}" wux-class="infosCont">
+                <view class="name" bindtap="goProduct"  data-id="{{item.id}}">
+                    {{item.name}}
+                </view>
+                <view class="price">
+                    <text class="priceLabel">价格 </text>
+                    <text class="priceValue">¥{{item.price}}</text>
+                </view>
+                <view class="quantityCont">
+                    <wux-input-number min="1" data-id="{{item.id}}" value="{{item.quantity}}" bind:change="changeQuantity" controlled label="dsf" wux-class="quantity" shape="circle" />
+                </view>
+            </wux-col>
+        </wux-row>
+        <wux-divider show-text="{{ false }}" />
+    </view>
+
+    <wux-row>
+        <wux-col span="6" wux-class="subtotalLabel">
+            实际商品总额
+        </wux-col>
+        <wux-col span="6" wux-class="wux-text--right subtotalValue">
+            ¥{{subtotal}}
+        </wux-col>
+    </wux-row>
+    <wux-row>
+        <wux-col span="6" wux-class="subtotalLabel">
+            实际支付运费
+        </wux-col>
+        <wux-col span="6" wux-class="wux-text--right subtotalValue">
+            <text wx:if="{{shipping == 'loading'}}">处理中</text>
+            <text wx:else>¥{{shipping}}</text>
+        </wux-col>
+    </wux-row>
+    <wux-row>
+        <wux-col span="6" wux-class="TotalLabel">
+            总价
+        </wux-col>
+        <wux-col span="6" wux-class="wux-text--right totalValue">
+            ¥{{total}}
+        </wux-col>
+    </wux-row>
+
+    <!-- COUPON -->
+    <!-- <wux-divider show-text="{{ false }}" />
+    <wux-row wux-class="wux-text--right">
+        <wux-col>
+            <wux-input label="折扣券" bind:confirm="coupon" />
+        </wux-col>
+    </wux-row> -->
+
+    <!-- BUTTON BUY -->
+    <wux-divider show-text="{{ false }}" />
+    <button class="fullButton" bindtap="pay">¥{{total}} 结算</button>
+
+</view>
+<footer tab="cart" />

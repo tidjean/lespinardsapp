@@ -1,0 +1,39 @@
+.container {
+    /* position: absolute; */
+    /* background: red; */
+    /* #F5F5F5;*/
+}
+.categories, .categoriesMain {
+    color: black !important;
+    /* background: #f5f5f5; */
+}
+
+.categories.wux-tabs__tab--current {
+    color: #b7aa0c !important;
+}
+
+.categories .wux-tabs__tab-bar {
+    background: none !important;
+}
+
+.product image {
+    width:66px;
+    height: 66px;
+}
+
+.domaines {
+    background: #f8f8f8;
+    line-height: 35px;
+    min-height: 35px;
+    border-radius: 17.5px;
+    width: 80%;
+    margin: 0px 10% 10px 10%;
+    font-size: 13px;
+    color: #404040;
+    font-family: AlibabaPuHuiTi-Medium;
+    text-align: center;
+}
+
+.fixCol {
+    padding-top:10px;
+}
